@@ -1,0 +1,66 @@
+/* Botões e seletor de valor na mesma linha; em telas estreitas, quebram para a linha de baixo */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.amountPicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgb(212 175 55 / 35%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 35%);
+}
+
+.preset {
+  padding: 4px 11px;
+  border: 1px solid rgb(212 175 55 / 50%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-gold-light);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset:hover {
+  background: rgb(212 175 55 / 15%);
+}
+
+.slider {
+  width: 160px;
+  accent-color: var(--color-gold);
+}
+
+.amount {
+  min-width: 60px;
+  color: var(--color-gold-light);
+  font-weight: 700;
+  text-align: right;
+}

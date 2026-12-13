@@ -1,0 +1,20 @@
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.winners {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-gold-light);
+  font-weight: 700;
+}
+
+.gameOver {
+  font-size: 1.15rem;
+  font-weight: 700;
+}

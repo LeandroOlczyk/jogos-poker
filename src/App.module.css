@@ -1,0 +1,117 @@
+/*
+ * A tela inteira cabe na janela, sem rolagem:
+ * cabeçalho (altura do conteúdo) → mesa e painel "Sua mão" (o que sobrar) → controles (altura do conteúdo).
+ */
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  height: 100dvh;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 10px 18px 12px;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.suits {
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+}
+
+/* Letreiro dourado */
+.title {
+  background: linear-gradient(180deg, #fff3c4 0%, var(--color-gold-light) 40%, #b8891e 100%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 60%));
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info li {
+  padding: 4px 12px;
+  border: 1px solid rgb(212 175 55 / 40%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 35%);
+  color: var(--color-gold-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 17vw, 270px);
+  gap: 14px;
+  min-height: 0;
+}
+
+/* Lateral: o painel "Sua mão" fica no alto, ao lado da mesa */
+.side {
+  min-height: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+  padding: 8px 14px;
+  border: 1px solid rgb(212 175 55 / 35%);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(32 20 23 / 92%), rgb(16 9 11 / 92%));
+  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--color-text);
+}
+
+.waiting {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* Telas estreitas: o painel vai para baixo da mesa e rola por dentro se não couber */
+@media (max-width: 860px) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) 150px;
+  }
+
+  .side {
+    overflow-y: auto;
+  }
+}

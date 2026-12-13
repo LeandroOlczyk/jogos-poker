@@ -1,0 +1,77 @@
+.wrapper {
+  --chip-gap: 3px; /* quanto cada ficha sobe em relação à de baixo */
+
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Pilhas da carteira do jogador, lado a lado */
+.columns {
+  --chip-gap: 3px;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 45%));
+}
+
+.stack {
+  position: relative;
+  width: var(--chip-size, 24px);
+  height: calc(var(--chip-size, 24px) + (var(--count) - 1) * var(--chip-gap));
+}
+
+/* Vista de cima: a borda tracejada imita as marcas na lateral das fichas */
+.chip {
+  position: absolute;
+  bottom: calc(var(--index) * var(--chip-gap));
+  left: 0;
+  width: var(--chip-size, 24px);
+  aspect-ratio: 1;
+  border: 3px dashed rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 40%),
+    inset 0 0 0 3px rgb(0 0 0 / 18%),
+    0 2px 2px rgb(0 0 0 / 45%);
+}
+
+.white {
+  border-color: #2b5fd6;
+  background: #f2f2f2;
+}
+
+.red {
+  background: #c4202f;
+}
+
+.green {
+  background: #178a4a;
+}
+
+.black {
+  border-color: var(--color-gold-light);
+  background: #1c1c1c;
+}
+
+.purple {
+  background: #6d28a8;
+}
+
+.amount {
+  display: flex;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 60%);
+  color: var(--color-gold-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.label {
+  color: var(--color-text);
+  font-weight: 600;
+}

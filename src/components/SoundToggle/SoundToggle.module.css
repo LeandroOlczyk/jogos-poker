@@ -1,0 +1,16 @@
+/* Mesmo visual das informações do cabeçalho (Mão #, etapa, blinds) */
+.toggle {
+  padding: 4px 12px;
+  border: 1px solid rgb(212 175 55 / 40%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 35%);
+  color: var(--color-gold-light);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--color-gold);
+}

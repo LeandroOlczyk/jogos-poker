@@ -1,0 +1,28 @@
+/* As durações vêm de CARD_TIMING (src/animation/cardAnimation.js), repassadas pela mesa */
+.dealt {
+  animation: fly-from-deck calc(var(--flight-ms, 420) * 1ms) cubic-bezier(0.2, 0.7, 0.3, 1) var(--deal-delay)
+    backwards;
+}
+
+/* `forwards`: depois de recolhida, a carta continua escondida no baralho */
+.collecting {
+  animation: fly-to-deck calc(var(--collect-ms, 650) * 1ms) ease-in forwards;
+}
+
+@keyframes fly-from-deck {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), var(--from-y, -60px)) rotate(-25deg) scale(0.7);
+  }
+
+  15% {
+    opacity: 1;
+  }
+}
+
+@keyframes fly-to-deck {
+  to {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), var(--from-y, -60px)) rotate(20deg) scale(0.7);
+  }
+}
