@@ -10,12 +10,20 @@ export const isRedSuit = (suit) => RED_SUITS.has(suit);
 /** Uma carta é um objeto simples. Ex.: { id: 'A♠', rank: 14, suit: '♠' } */
 export const createCard = (rank, suit) => ({ id: `${rankLabel(rank)}${suit}`, rank, suit });
 
+/** Converte texto em cartas. Ex.: 'A♠ 10♥' → [{ id: 'A♠', ... }, { id: '10♥', ... }] */
+export const parseCards = (text) =>
+  text.split(' ').map((label) => {
+    const suit = label.at(-1);
+    const rank = RANKS.find((value) => rankLabel(value) === label.slice(0, -1));
+    return createCard(rank, suit);
+  });
+
 /** Baralho ordenado com as 52 cartas. */
 export const createDeck = () => SUITS.flatMap((suit) => RANKS.map((rank) => createCard(rank, suit)));
 
-/** Embaralha com o algoritmo Fisher-Yates. Retorna um novo array, sem alterar o original. */
-export function shuffle(cards, random = Math.random) {
-  const shuffled = [...cards];
+/** Embaralha uma lista com o algoritmo Fisher-Yates. Retorna um novo array, sem alterar o original. */
+export function shuffle(items, random = Math.random) {
+  const shuffled = [...items];
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];

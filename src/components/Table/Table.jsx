@@ -1,25 +1,18 @@
 import { Fragment } from 'react';
 import { CARD_TIMING, getBoardDelay, getDealDelays, TABLE_PHASE } from '../../animation/cardAnimation';
-import { getPotTotal } from '../../game/engine';
+import { getPotTotal, hasGameStarted } from '../../game/engine';
+import { COMPACT_SCREEN, useMediaQuery } from '../../hooks/useMediaQuery';
 import { cx } from '../../utils/classNames';
 import { Card } from '../Card/Card';
 import { ChipColumns, ChipStack } from '../ChipStack/ChipStack';
 import { DealtCard } from '../DealtCard/DealtCard';
 import { PlayerSeat } from '../PlayerSeat/PlayerSeat';
-import { getPathFrom, PERSPECTIVE_RATIO, projectOntoTable, TABLE_TILT_DEG } from './tablePerspective';
+import { getTableLayout } from './tableLayout';
+import { getPathFrom, PERSPECTIVE_RATIO, projectOntoTable } from './tablePerspective';
 import styles from './Table.module.css';
 
 const BOARD_SLOTS = 5;
 const DECK_LAYERS = 3; // cartas desenhadas no monte do baralho
-// Pontos do tampo, em % (x: largura, y: altura). O centro da mesa é { x: 50, y: 50 }.
-const SEAT_RADIUS = { x: 50, y: 50 }; // assentos na borda
-const BET_RADIUS = { x: 31, y: 30 }; // fichas apostadas, na frente de cada jogador
-const STACK_RADIUS = { x: 38, y: 36 }; // fichas que o jogador ainda tem, perto dele
-const STACK_OFFSET = 0.3; // as fichas ficam de um lado do assento...
-const DEALER_BUTTON_RADIUS = { x: 36, y: 31 };
-const DEALER_BUTTON_OFFSET = -0.4; // ...e o botão do dealer do outro
-const POT_POINT = { x: 58, y: 31 };
-const DECK_POINT = { x: 37.6, y: 24.8 }; // centro do baralho, acima das cartas da mesa
 // Porta-copos de inox na borda de madeira (decoração, como nas mesas reais)
 const CUP_HOLDERS = [
   { x: 27, side: 'top' },
@@ -27,12 +20,6 @@ const CUP_HOLDERS = [
   { x: 27, side: 'bottom' },
   { x: 73, side: 'bottom' },
 ];
-
-/** Ponto ao redor da mesa. O assento 0 fica embaixo e os demais seguem no sentido horário. */
-function getPointAround(seat, total, radius) {
-  const angle = (seat / total) * 2 * Math.PI;
-  return { x: 50 - radius.x * Math.sin(angle), y: 50 + radius.y * Math.cos(angle) };
-}
 
 /** Posição de algo deitado no tampo (dentro do plano inclinado). */
 const onTabletop = ({ x, y }) => ({ left: `${x}%`, top: `${y}%` });
@@ -69,23 +56,27 @@ function Deck({ shuffling }) {
 /**
  * A mesa e tudo o que está sobre ela.
  * `phase` diz o que acontece entre as mãos: recolher, embaralhar ou distribuir as cartas.
+ * `children` aparece no feltro, entre as cartas da mesa e o seu assento (ex.: o aviso de fim da mão).
  */
-export function Table({ game, phase }) {
+export function Table({ game, phase, children }) {
   const { players, board } = game;
   const pot = getPotTotal(players);
   const winningCardIds = getWinningCardIds(game);
   const dealDelays = getDealDelays(game);
-  const seatCount = players.length;
+  const isCompact = useMediaQuery(COMPACT_SCREEN);
+  const layout = getTableLayout(players.length, isCompact);
   const isReady = phase === TABLE_PHASE.READY;
   // Recolhidas no fim da mão, as cartas ficam escondidas no baralho até a próxima distribuição
   const cardsCollected = phase === TABLE_PHASE.COLLECTING || phase === TABLE_PHASE.SHUFFLING;
 
   const sceneStyle = {
-    '--tilt': `${TABLE_TILT_DEG}deg`,
+    '--tilt': `${layout.tilt}deg`,
     '--perspective': PERSPECTIVE_RATIO,
     '--flight-ms': CARD_TIMING.flight,
     '--collect-ms': CARD_TIMING.collect,
     '--shuffle-ms': CARD_TIMING.shuffle,
+    '--flip-ms': CARD_TIMING.flip,
+    '--deck-slot': layout.deckSlot,
   };
 
   return (
@@ -114,6 +105,7 @@ export function Table({ game, phase }) {
                       delayMs={getBoardDelay(game, slot)}
                       collecting={cardsCollected}
                       highlighted={winningCardIds.has(card.id)}
+                      compact={isCompact}
                     />
                   </div>
                 );
@@ -122,11 +114,11 @@ export function Table({ game, phase }) {
             <span className={styles.logo}>Texas Hold&apos;em · No-Limit</span>
           </div>
 
-          {game.dealerIndex >= 0 && (
+          {hasGameStarted(game) && (
             <span
               className={styles.dealerButton}
-              style={onTabletop(getPointAround(game.dealerIndex + DEALER_BUTTON_OFFSET, seatCount, DEALER_BUTTON_RADIUS))}
-              title="Dealer"
+              style={onTabletop(layout.seats[game.dealerIndex].dealerButton)}
+              title="Dealer: passa para o próximo jogador a cada mão. Quem está à esquerda dele começa as apostas depois do flop."
             >
               D
             </span>
@@ -136,33 +128,36 @@ export function Table({ game, phase }) {
         {/* Em pé, por cima do tampo: o pote, as fichas e os jogadores */}
         <div className={styles.standing}>
           {pot > 0 && (
-            <div className={styles.chips} style={projectOntoTable(POT_POINT)}>
+            <div className={styles.chips} style={projectOntoTable(layout.pot, layout.tilt)}>
               <ChipStack amount={pot} label="Pote" />
             </div>
           )}
+          <div className={styles.notice} style={projectOntoTable(layout.notice, layout.tilt)}>
+            {children}
+          </div>
 
           {players.map((player, index) => {
-            const seatPoint = getPointAround(index, seatCount, SEAT_RADIUS);
+            const points = layout.seats[index];
 
             return (
               <Fragment key={player.id}>
-                {player.chips > 0 && (
-                  <div
-                    className={styles.chips}
-                    style={projectOntoTable(getPointAround(index + STACK_OFFSET, seatCount, STACK_RADIUS))}
-                  >
+                {points.stack && player.chips > 0 && (
+                  <div className={styles.chips} style={projectOntoTable(points.stack, layout.tilt)}>
                     <ChipColumns amount={player.chips} />
                   </div>
                 )}
                 {player.bet > 0 && (
-                  <div className={styles.chips} style={projectOntoTable(getPointAround(index, seatCount, BET_RADIUS))}>
+                  <div className={styles.chips} style={projectOntoTable(points.bet, layout.tilt)}>
                     <ChipStack amount={player.bet} />
                   </div>
                 )}
                 {/* O caminho até o baralho é usado pelas cartas para "sair" dele e voltar */}
                 <div
                   className={styles.seat}
-                  style={{ ...projectOntoTable(seatPoint), ...getPathFrom(DECK_POINT, seatPoint) }}
+                  style={{
+                    ...projectOntoTable(points.seat, layout.tilt),
+                    ...getPathFrom(layout.deck, points.seat, layout.tilt),
+                  }}
                 >
                   {/* key: a cada mão o assento recomeça, e as cartas novas chegam voando */}
                   <PlayerSeat
@@ -175,6 +170,7 @@ export function Table({ game, phase }) {
                     highlightedCardIds={winningCardIds}
                     dealDelays={dealDelays[player.id] ?? []}
                     collecting={cardsCollected}
+                    compactCards={isCompact}
                   />
                 </div>
               </Fragment>

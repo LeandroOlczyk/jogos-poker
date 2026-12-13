@@ -1,22 +1,10 @@
-/* Cores e medidas usadas em todo o projeto (tema de cassino) */
+/* As cores e texturas vêm do tema escolhido (src/themes) */
 :root {
-  --color-bg: #12040a;
-  --color-surface: #1a1013;
-  --color-surface-strong: #2a1a1e;
-  --color-border: #4a3326;
-  --color-text: #f3ead8;
-  --color-muted: #b9a88c;
-  --color-gold: #d4af37;
-  --color-gold-light: #f5d77a;
-  --color-felt: #2a8a55;
-  --color-felt-dark: #0d4227;
-  --color-leather: #2b1810;
-  --color-success: #2fbf71;
-  --color-danger: #b3202c;
-  --radius: 12px;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --radius: 10px;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-synthesis-weight: none; /* fonte sem negrito próprio (Rye) fica como foi desenhada */
+  font-variant-numeric: tabular-nums; /* números alinhados: os valores não "dançam" ao mudar */
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -27,20 +15,25 @@
   box-sizing: border-box;
 }
 
-/*
- * Salão de poker: carpete bordô, uma luminária quente pendurada sobre a mesa
- * e os cantos da sala na penumbra.
- */
 body {
   margin: 0;
   height: 100dvh;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 120% 90% at 50% 45%, transparent 45%, rgb(0 0 0 / 70%) 100%),
-    radial-gradient(ellipse 55% 45% at 45% 45%, rgb(255 205 120 / 18%) 0%, transparent 70%),
-    repeating-linear-gradient(45deg, rgb(255 255 255 / 2%) 0 2px, transparent 2px 16px),
-    repeating-linear-gradient(-45deg, rgb(0 0 0 / 12%) 0 2px, transparent 2px 16px),
-    radial-gradient(ellipse at 50% 35%, #4d0e18 0%, #24060c 55%, #0c0205 100%);
+  overscroll-behavior: none; /* no celular, arrastar a tela não recarrega a página */
+}
+
+/* Toques rápidos não dão zoom nem deixam o botão piscando em cinza */
+button,
+label,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Quem navega pelo teclado sempre vê onde está */
+:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
 }
 
 h1,

@@ -1,0 +1,243 @@
+.screen {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--menu-background);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(520px, 100%);
+  padding: 22px 34px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: rgb(from var(--color-surface) r g b / 94%);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 60%);
+  animation: open-menu 0.5s ease-out;
+}
+
+.brand {
+  font-size: 2.1rem;
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* ---------- Tema ---------- */
+.themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.theme {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.themePreview {
+  --card-width: 34px;
+  --chip-size: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 84px;
+  padding-bottom: 18px;
+  background: var(--table-surface);
+}
+
+.themePreview > :last-child {
+  margin-left: 10px;
+}
+
+.themeName {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2px 0 3px;
+  background: rgb(0 0 0 / 68%);
+  color: var(--color-gold-light);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.theme:has(input:checked) {
+  border-color: var(--color-gold-light);
+}
+
+.theme:has(input:focus-visible) {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Número de jogadores ---------- */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* O botão de opção original fica invisível, mas continua funcionando com o teclado */
+.theme input,
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-raised);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.choice span:hover {
+  background: var(--color-surface-hover);
+}
+
+.choice input:checked + span {
+  border-color: transparent;
+  background: var(--color-button);
+  color: var(--color-on-button);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* ---------- Valor do pote ---------- */
+.labelRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 46px; /* as pilhas crescem sem empurrar o resto da tela */
+}
+
+.chipsValue {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.slider {
+  width: 100%;
+  margin: 12px 0 2px;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.limits {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.start {
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+
+@keyframes open-menu {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .panel {
+    gap: 14px;
+    padding: 16px 18px 18px;
+  }
+
+  .brand {
+    font-size: min(2rem, 8vw);
+  }
+
+  .themePreview {
+    --card-width: 28px;
+    --chip-size: 18px;
+
+    gap: 3px;
+    height: 72px;
+  }
+
+  .start {
+    min-height: 56px;
+  }
+}
+
+/* Celular deitado: os campos em duas colunas, para caber sem rolar */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+    width: min(760px, 100%);
+    padding: 10px 22px 14px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    font-size: 1.5rem;
+  }
+
+  .panel > :nth-child(2) {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .panel > :nth-child(3) {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .start {
+    align-self: end;
+    min-height: 50px;
+  }
+
+  .hint {
+    display: none;
+  }
+}

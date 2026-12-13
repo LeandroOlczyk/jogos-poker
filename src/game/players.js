@@ -10,18 +10,32 @@ const freshHandState = () => ({
   bestHand: null, // preenchido só no showdown
 });
 
-/** O `id` do jogador é a posição dele na mesa (0, 1, 2...). */
-export const createPlayer = ({ name, isHuman }, id, chips) => ({
+/**
+ * O `id` do jogador é a posição dele na mesa (0, 1, 2...).
+ * `style` e `traits` são a personalidade dos bots (veja opponents.js).
+ */
+export const createPlayer = ({ name, isHuman = false, style = null, traits = null }, id, chips) => ({
   id,
   name,
   isHuman,
+  style,
+  traits,
+  frustration: 0, // de 0 (calmo) a 1 (furioso): sobe quando perde muitas fichas
   chips,
+  chipsAtHandStart: chips,
   isOut: false, // eliminado (sem fichas)
   ...freshHandState(),
 });
 
 export function resetPlayerForNewHand(player) {
-  Object.assign(player, freshHandState(), { isOut: player.chips === 0 });
+  Object.assign(player, freshHandState(), { isOut: player.chips === 0, chipsAtHandStart: player.chips });
+}
+
+/** Perder boa parte das fichas irrita o jogador; a cada mão, a irritação cai pela metade. */
+export function updateFrustration(player) {
+  const lost = Math.max(player.chipsAtHandStart - player.chips, 0);
+  const lostShare = lost / Math.max(player.chipsAtHandStart, 1);
+  player.frustration = Math.min(player.frustration / 2 + lostShare, 1);
 }
 
 /** Está disputando a mão atual: não foi eliminado e não desistiu. */

@@ -3,18 +3,27 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
 }
 
-.winners {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--color-gold-light);
-  font-weight: 700;
+.message {
+  margin-right: 12px;
+  font-weight: 600;
 }
 
-.gameOver {
-  font-size: 1.15rem;
-  font-weight: 700;
+/* ---------- Telas pequenas: a frase em cima e os botões dividindo a linha ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .message {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
 }

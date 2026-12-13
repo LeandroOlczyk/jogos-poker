@@ -9,7 +9,7 @@ import styles from './DealtCard.module.css';
  * A carta viaja virada para baixo e, se `faceUp`, só mostra a frente depois de pousar.
  * Com `collecting`, ela volta voando para o baralho (fim da mão ou quando o jogador desiste).
  */
-export function DealtCard({ card, faceUp, delayMs = 0, collecting = false, highlighted = false }) {
+export function DealtCard({ card, faceUp, delayMs = 0, collecting = false, highlighted = false, compact = false }) {
   const [landed, setLanded] = useState(false);
 
   // Só interessa o fim do voo desta carta, não as animações de dentro dela (como a de virar)
@@ -23,7 +23,7 @@ export function DealtCard({ card, faceUp, delayMs = 0, collecting = false, highl
       style={{ '--deal-delay': `${delayMs}ms` }}
       onAnimationEnd={handleAnimationEnd}
     >
-      <Card card={card} faceDown={!faceUp || !landed} highlighted={highlighted} />
+      <Card card={card} faceDown={!faceUp || !landed} highlighted={highlighted} compact={compact} />
     </div>
   );
 }

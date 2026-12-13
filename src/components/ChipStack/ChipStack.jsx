@@ -1,23 +1,16 @@
-import { cx } from '../../utils/classNames';
 import { formatMoney } from '../../utils/format';
 import styles from './ChipStack.module.css';
 
-// Fichas de cassino, da maior para a menor
-const CHIP_TYPES = [
-  { value: 500, className: styles.purple },
-  { value: 100, className: styles.black },
-  { value: 25, className: styles.green },
-  { value: 5, className: styles.red },
-  { value: 1, className: styles.white },
-];
+// Valores das fichas, do maior para o menor. A cor de cada um vem do tema (--chip-500, --chip-100...)
+const CHIP_VALUES = [500, 100, 25, 5, 1];
 const MAX_CHIPS_PER_PILE = 10;
 
-/** Quantas fichas de cada cor formam o valor, usando as maiores possíveis. Ex.: 135 → 1×100, 1×25, 2×5 */
+/** Quantas fichas de cada valor formam a quantia, usando as maiores possíveis. Ex.: 135 → 1×100, 1×25, 2×5 */
 function countChips(amount) {
   let rest = amount;
-  return CHIP_TYPES.map((chip) => {
-    const count = Math.floor(rest / chip.value);
-    rest -= count * chip.value;
+  return CHIP_VALUES.map((chip) => {
+    const count = Math.floor(rest / chip);
+    rest -= count * chip;
     return { chip, count };
   }).filter(({ count }) => count > 0);
 }
@@ -29,7 +22,7 @@ function ChipPile({ chips }) {
   return (
     <div className={styles.stack} style={{ '--count': visible.length }}>
       {visible.map((chip, index) => (
-        <span key={index} className={cx(styles.chip, chip.className)} style={{ '--index': index }} />
+        <span key={index} className={styles.chip} style={{ '--index': index, '--chip-color': `var(--chip-${chip})` }} />
       ))}
     </div>
   );
@@ -55,7 +48,7 @@ export function ChipColumns({ amount }) {
   return (
     <div className={styles.columns} title={`Fichas: ${formatMoney(amount)}`}>
       {countChips(amount).map(({ chip, count }) => (
-        <ChipPile key={chip.value} chips={Array(count).fill(chip)} />
+        <ChipPile key={chip} chips={Array(count).fill(chip)} />
       ))}
     </div>
   );

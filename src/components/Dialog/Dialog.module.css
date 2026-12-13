@@ -1,0 +1,95 @@
+.dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 70%);
+  animation: open-dialog 0.25s ease-out;
+}
+
+.dialog::backdrop {
+  background: rgb(6 4 5 / 72%);
+  animation: fade-in 0.25s ease-out;
+}
+
+.panel {
+  padding: 20px 24px;
+}
+
+.header {
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* A ação principal fica sempre à direita. Se o conteúdo rolar, ele passa por trás desta faixa. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 4px -24px -20px; /* vai até as bordas da janela */
+  padding: 12px 24px 20px;
+  background: var(--color-surface);
+}
+
+/* Celular: a janela usa quase toda a tela e os botões dividem a largura */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .dialog {
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .panel {
+    padding: 14px 12px;
+  }
+
+  .header {
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .footer {
+    margin: 4px -12px -14px;
+    padding: 10px 12px;
+  }
+
+  .footer > * {
+    flex: 1;
+  }
+}
+
+@keyframes open-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

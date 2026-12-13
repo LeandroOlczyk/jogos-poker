@@ -7,7 +7,7 @@
  */
 import { formatMoney } from '../utils/format';
 import { createShuffledDeck, formatCards } from './cards';
-import { GAME_CONFIG, PLAYER_SETUP } from './config';
+import { GAME_CONFIG } from './config';
 import {
   countPlayers,
   createPlayer,
@@ -17,17 +17,19 @@ import {
   orderFromSeat,
   placeChips,
   resetPlayerForNewHand,
+  updateFrustration,
 } from './players';
 import { isBettingRoundOver, needsToAct, performAction, returnUncalledBet, startBettingRound } from './betting';
-import { describeWin, resolveShowdown } from './showdown';
+import { describeWinners, resolveShowdown } from './showdown';
 import { evaluateHand } from './handEvaluator';
 
 // Reexporta o que a interface usa, para ela não depender dos arquivos internos de regras
 export { ACTION_LABELS, ACTIONS, getAvailableActions } from './betting';
 export { getHandCategory, HAND_CATEGORIES } from './handEvaluator';
 export { getPotTotal, isHoleCard, isInHand } from './players';
+export { getHandOutcome, OUTCOMES } from './outcome';
 export { getHandRanking } from './ranking';
-export { describeWin } from './showdown';
+export { describeWinners } from './showdown';
 
 export const STAGES = Object.freeze({
   PRE_FLOP: 'preflop',
@@ -95,13 +97,17 @@ export function getDealOrder(game) {
   return orderFromSeat(game.players, game.dealerIndex).filter((player) => !player.isOut);
 }
 
-export function createGame(setup = PLAYER_SETUP, config = GAME_CONFIG) {
+/**
+ * Cria o jogo, ainda sem cartas. `setup` é a lista de jogadores: o primeiro senta embaixo
+ * na mesa e os outros seguem no sentido horário. `firstDealer` é o assento do primeiro dealer.
+ */
+export function createGame(setup, config = GAME_CONFIG, firstDealer = 0) {
   return {
     config,
     players: setup.map((player, index) => createPlayer(player, index, config.startingChips)),
     stage: STAGES.HAND_OVER,
     handNumber: 0,
-    dealerIndex: -1, // startHand passa o botão para o primeiro jogador
+    dealerIndex: firstDealer - 1, // startHand passa o botão para o próximo assento
     smallBlindIndex: -1,
     bigBlindIndex: -1,
     currentPlayerIndex: -1, // -1 = ninguém precisa agir
@@ -252,12 +258,13 @@ function awardUncontestedPot(game) {
 }
 
 function finishHand(game) {
-  game.results.forEach(({ playerId, amount }) => addLog(game, describeWin(game.players[playerId], amount)));
+  describeWinners(game).forEach((text) => addLog(game, text));
 
   // O pote já foi pago: as fichas agora estão com os jogadores
   game.players.forEach((player) => {
     player.bet = 0;
     player.totalBet = 0;
+    updateFrustration(player);
   });
   game.currentPlayerIndex = -1;
 

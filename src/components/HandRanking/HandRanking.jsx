@@ -4,6 +4,7 @@ import { formatMoney } from '../../utils/format';
 import { Button } from '../Button/Button';
 import { Card } from '../Card/Card';
 import { ContinueButton } from '../ContinueButton/ContinueButton';
+import { Dialog } from '../Dialog/Dialog';
 import styles from './HandRanking.module.css';
 
 function getHandLabel({ player, hand }) {
@@ -40,18 +41,18 @@ function StandingRow({ entry, index, missedHand }) {
         )}
       </div>
       <div
-        className={cx(styles.cards, missedHand && styles.hypothetical)}
+        className={cx(styles.cards, faceDown && styles.secret, missedHand && styles.hypothetical)}
         title={missedHand ? 'As cartas que você teria se não tivesse desistido' : undefined}
       >
         {unusedHoleCards.length > 0 && (
           <div className={styles.unused} title="Carta que o jogador recebeu, mas não entrou na melhor mão">
             {unusedHoleCards.map((card) => (
-              <Card key={card.id} card={card} golden />
+              <Card key={card.id} card={card} golden compact />
             ))}
           </div>
         )}
         {cards.map((card) => (
-          <Card key={card.id} card={card} faceDown={faceDown} golden={isHoleCard(player, card)} />
+          <Card key={card.id} card={card} faceDown={faceDown} golden={isHoleCard(player, card)} compact />
         ))}
       </div>
       <span className={styles.prize}>{amountWon > 0 && `+${formatMoney(amountWon)}`}</span>
@@ -81,53 +82,41 @@ function HandLadder({ ranking }) {
   );
 }
 
-/**
- * Tela de fim de mão: escurece a mesa e abre o ranking.
- * A sequência da animação (escurecer → abrir painel → linhas) está no CSS.
- * `skipIntro` pula a pausa inicial (usado quando o jogador reabre o ranking).
- */
-export function HandRanking({ game, skipIntro = false, onClose, onContinue }) {
+/** Ranking do fim da mão. As linhas entram uma por uma. */
+export function HandRanking({ game, onClose, onContinue }) {
   const ranking = getHandRanking(game);
   const gameOverMessage = getGameOverMessage(game);
 
   return (
-    <div
-      className={cx(styles.overlay, skipIntro && styles.skipIntro)}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="ranking-title"
+    <Dialog
+      className={styles.dialog}
+      title={gameOverMessage ?? `Ranking da mão ${game.handNumber}`}
+      subtitle={
+        <>
+          <span className={styles.swatch} /> Fundo dourado: as cartas que cada jogador recebeu
+        </>
+      }
+      onClose={onClose}
+      footer={
+        <>
+          <Button type="submit">Ver mesa</Button>
+          <ContinueButton game={game} onContinue={onContinue} autoFocus />
+        </>
+      }
     >
-      <div className={styles.panel}>
-        <header className={styles.header}>
-          <span className={styles.suits}>♠ ♥ ♦ ♣</span>
-          <h2 id="ranking-title" className={styles.title}>
-            Ranking da mão #{game.handNumber}
-          </h2>
-          <p className={styles.legend}>
-            <span className={styles.swatch} /> Fundo dourado: as cartas que cada jogador recebeu
-          </p>
-          {gameOverMessage && <p className={styles.gameOver}>{gameOverMessage}</p>}
-        </header>
-
-        <div className={styles.content}>
-          <ol className={styles.standings}>
-            {ranking.map((entry, index) => (
-              <StandingRow
-                key={entry.player.id}
-                entry={entry}
-                index={index}
-                missedHand={getMissedHand(game, entry.player)}
-              />
-            ))}
-          </ol>
-          <HandLadder ranking={ranking} />
-        </div>
-
-        <footer className={styles.footer}>
-          <Button onClick={onClose}>Ver mesa</Button>
-          <ContinueButton game={game} onContinue={onContinue} />
-        </footer>
+      <div className={styles.content}>
+        <ol className={styles.standings} style={{ '--row-count': ranking.length }}>
+          {ranking.map((entry, index) => (
+            <StandingRow
+              key={entry.player.id}
+              entry={entry}
+              index={index}
+              missedHand={getMissedHand(game, entry.player)}
+            />
+          ))}
+        </ol>
+        <HandLadder ranking={ranking} />
       </div>
-    </div>
+    </Dialog>
   );
 }

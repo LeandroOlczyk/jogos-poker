@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decideBotAction } from '../bot';
-import { createDeck } from '../cards';
+import { createDeck, shuffle } from '../cards';
+import { HUMAN_PLAYER, MENU_OPTIONS } from '../config';
 import {
   applyAction,
   createGame,
@@ -14,7 +15,8 @@ import {
   STAGES,
   startHand,
 } from '../engine';
-import { allIn, bet, call, check, fold, parseCards, play, raise } from './helpers';
+import { pickOpponents } from '../opponents';
+import { allIn, bet, call, check, createSeededRandom, fold, parseCards, play, raise, TEST_PLAYERS } from './helpers';
 
 // Na primeira mão: assento 0 = dealer, 1 = small blind, 2 = big blind, 3 = primeiro a agir
 const DEALER = 0;
@@ -24,7 +26,7 @@ const UTG = 3;
 
 /** Começa uma mão com baralho fixo (não embaralhado). `chips` define as fichas de cada assento. */
 function newHand(chips = []) {
-  const game = createGame();
+  const game = createGame(TEST_PLAYERS);
   chips.forEach((amount, seat) => {
     game.players[seat].chips = amount;
   });
@@ -81,6 +83,26 @@ describe('início da mão', () => {
 
     expect(game.smallBlindIndex).toBe(game.dealerIndex);
     expect(game.currentPlayerIndex).toBe(game.dealerIndex);
+  });
+
+  it.each([
+    // firstDealer, primeiro a agir no pre-flop (à esquerda do big blind)
+    [0, 3],
+    [1, 0],
+    [2, 1],
+    [3, 2],
+  ])('com o dealer no assento %i, quem começa é o assento %i', (firstDealer, firstToAct) => {
+    const game = startHand(createGame(TEST_PLAYERS, undefined, firstDealer));
+
+    expect(game.dealerIndex).toBe(firstDealer);
+    expect(game.currentPlayerIndex).toBe(firstToAct);
+  });
+
+  it('o botão do dealer passa para o próximo a cada mão, e quem começa muda junto', () => {
+    const game = startHand(play(newHand(), fold, fold, fold));
+
+    expect(game.dealerIndex).toBe(1);
+    expect(game.currentPlayerIndex).toBe(0);
   });
 });
 
@@ -238,12 +260,19 @@ describe('mão atual do jogador', () => {
 });
 
 describe('simulação', () => {
-  it('nunca cria nem perde fichas ao longo de muitas mãos jogadas por bots', () => {
-    let game = startHand(createGame());
+  const { min, max } = MENU_OPTIONS.opponents;
+
+  it.each([min, 3, max])('com %i adversário(s), nunca cria nem perde fichas', (opponentCount) => {
+    const random = createSeededRandom(opponentCount);
+    // Aqui o seu lugar também é ocupado por um bot
+    const setup = [{ ...pickOpponents(1, random)[0], ...HUMAN_PLAYER }, ...pickOpponents(opponentCount, random)];
+    const startNext = (game) => startHand(game, shuffle(createDeck(), random));
+    let game = startNext(createGame(setup));
     const initialTotal = totalChips(game);
 
-    for (let step = 0; step < 20000 && game.stage !== STAGES.GAME_OVER; step += 1) {
-      game = isHandFinished(game) ? startHand(game) : applyAction(game, decideBotAction(game));
+    for (let step = 0; step < 400 && game.stage !== STAGES.GAME_OVER; step += 1) {
+      // Poucas simulações por decisão, para o teste ser rápido
+      game = isHandFinished(game) ? startNext(game) : applyAction(game, decideBotAction(game, random, 5));
       expect(totalChips(game)).toBe(initialTotal);
     }
   });

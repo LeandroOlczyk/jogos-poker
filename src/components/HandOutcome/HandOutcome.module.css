@@ -1,0 +1,81 @@
+.notice {
+  padding: 7px 22px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: rgb(from var(--color-surface) r g b / 95%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  text-align: center;
+  white-space: nowrap;
+  animation: show-notice var(--duration) ease-out var(--delay) both;
+}
+
+.win {
+  border-color: var(--color-gold);
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.win .title {
+  color: var(--color-gold-light);
+}
+
+.amount {
+  margin-left: 10px;
+  color: var(--color-success);
+}
+
+.detail {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Aparece, fica parado para ser lido e some */
+@keyframes show-notice {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  12%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+}
+
+/* ---------- Telas pequenas: o texto quebra em linhas para não cobrir os jogadores dos lados ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .notice {
+    width: max-content;
+    max-width: min(220px, 100cqw - 168px); /* o espaço entre as placas dos lados */
+    padding: 6px 12px 7px;
+    white-space: normal;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .amount {
+    margin-left: 6px;
+  }
+
+  .detail {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+}

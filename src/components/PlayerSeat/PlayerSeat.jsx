@@ -28,6 +28,7 @@ export function PlayerSeat({
   highlightedCardIds,
   dealDelays,
   collecting,
+  compactCards,
 }) {
   const status = getStatus(player, isActive);
 
@@ -35,6 +36,7 @@ export function PlayerSeat({
     <div
       className={cx(
         styles.seat,
+        player.isHuman && styles.human,
         isActive && styles.active,
         isWinner && styles.winner,
         !isInHand(player) && styles.inactive,
@@ -50,11 +52,12 @@ export function PlayerSeat({
             // Quem desiste joga as cartas fora, como numa mesa real
             collecting={collecting || player.folded}
             highlighted={highlightedCardIds.has(card.id)}
+            compact={compactCards}
           />
         ))}
       </div>
 
-      <div className={styles.plate}>
+      <div className={styles.plate} title={player.style}>
         <span className={styles.avatar}>{player.name[0]}</span>
         <div className={styles.details}>
           <span className={styles.name}>

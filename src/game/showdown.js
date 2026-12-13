@@ -42,6 +42,9 @@ export function resolveShowdown(game) {
   return mergePayouts(payouts);
 }
 
-/** Ex.: "Vinicius ganhou $120 com Full House" */
-export const describeWin = (player, amount) =>
-  `${player.name} ganhou ${formatMoney(amount)}${player.bestHand ? ` com ${player.bestHand.name}` : ''}`;
+/** Uma frase para cada vencedor da mão. Ex.: ["Vinicius ganhou $120 com Full House"] */
+export const describeWinners = ({ results, players }) =>
+  results.map(({ playerId, amount }) => {
+    const { name, bestHand } = players[playerId];
+    return `${name} ganhou ${formatMoney(amount)}${bestHand ? ` com ${bestHand.name}` : ''}`;
+  });

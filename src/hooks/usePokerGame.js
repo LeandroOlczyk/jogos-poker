@@ -1,18 +1,10 @@
 import { useEffect, useReducer, useState } from 'react';
 import { CARD_TIMING, getDealDuration, TABLE_PHASE } from '../animation/cardAnimation';
-import { enableSound } from '../audio/soundEffects';
-import { decideBotAction } from '../game/bot';
+import { decideBotAction, getThinkTime } from '../game/bot';
 import { createShuffledDeck } from '../game/cards';
-import { BOT_THINK_TIME_MS } from '../game/config';
-import {
-  applyAction,
-  createGame,
-  getAvailableActions,
-  hasGameStarted,
-  isGameOver,
-  isHandFinished,
-  startHand,
-} from '../game/engine';
+import { GAME_CONFIG, HUMAN_PLAYER } from '../game/config';
+import { applyAction, createGame, getAvailableActions, isHandFinished, startHand } from '../game/engine';
+import { pickOpponents } from '../game/opponents';
 
 /**
  * O reducer só repassa os eventos para o motor do jogo.
@@ -24,33 +16,37 @@ function gameReducer(game, event) {
       return applyAction(game, event.action);
     case 'NEXT_HAND':
       return startHand(game, event.deck);
-    case 'NEW_GAME':
-      return startHand(createGame(), event.deck);
     default:
       return game;
   }
 }
 
-// Como o ranking do fim da mão está sendo mostrado
-const RANKING_VIEW = Object.freeze({
-  AUTO: 'auto', // abre sozinho, com a animação completa
-  CLOSED: 'closed', // fechado com "Ver mesa"
-  REOPENED: 'reopened', // aberto de novo com "Ver ranking" (sem a pausa inicial)
+/** Monta a mesa com as escolhas do menu. Os adversários e o primeiro dealer são sorteados. */
+function createNewGame({ opponents, startingChips }) {
+  const players = [HUMAN_PLAYER, ...pickOpponents(opponents)];
+  const firstDealer = Math.floor(Math.random() * players.length);
+  return createGame(players, { ...GAME_CONFIG, startingChips }, firstDealer);
+}
+
+/** O que aparece sobre a mesa no fim da mão. */
+export const HAND_END_VIEW = Object.freeze({
+  OUTCOME: 'outcome', // animação de vitória ou derrota
+  RANKING: 'ranking', // ranking das mãos
+  TABLE: 'table', // nada: o jogador clicou em "Ver mesa"
 });
 
-const hasCardsOnTable = (game) => game.board.length > 0 || game.players.some((player) => player.cards.length > 0);
-
 /**
- * Liga o motor do jogo ao React: faz os bots jogarem sozinhos, controla o ranking do fim da mão
+ * Liga o motor do jogo ao React: faz os bots jogarem sozinhos, controla o que aparece no fim da mão
  * e a troca de mão (recolher as cartas → embaralhar → distribuir).
+ * `settings` são as escolhas do menu; com `isPaused`, os bots esperam.
  */
-export function usePokerGame() {
-  const [game, dispatch] = useReducer(gameReducer, undefined, () => createGame());
-  const [phase, setPhase] = useState(TABLE_PHASE.READY);
-  const [rankingView, setRankingView] = useState(RANKING_VIEW.AUTO);
+export function usePokerGame(settings, isPaused) {
+  const [game, dispatch] = useReducer(gameReducer, settings, createNewGame);
+  const [phase, setPhase] = useState(TABLE_PHASE.SHUFFLING); // a primeira mão começa sozinha
+  const [handEndView, setHandEndView] = useState(HAND_END_VIEW.OUTCOME);
   const isReady = phase === TABLE_PHASE.READY;
   const currentPlayer = game.players[game.currentPlayerIndex] ?? null;
-  const isBotTurn = isReady && currentPlayer !== null && !currentPlayer.isHuman;
+  const isBotTurn = isReady && !isPaused && currentPlayer !== null && !currentPlayer.isHuman;
 
   // Na vez de um bot, ele "pensa" um pouco e depois age
   useEffect(() => {
@@ -58,7 +54,7 @@ export function usePokerGame() {
 
     const timer = setTimeout(() => {
       dispatch({ type: 'ACT', action: decideBotAction(game) });
-    }, BOT_THINK_TIME_MS);
+    }, getThinkTime(game));
     return () => clearTimeout(timer);
   }, [game, isBotTurn]);
 
@@ -69,7 +65,7 @@ export function usePokerGame() {
       [TABLE_PHASE.SHUFFLING]: {
         duration: CARD_TIMING.shuffle,
         next: () => {
-          dispatch({ type: isGameOver(game) ? 'NEW_GAME' : 'NEXT_HAND', deck: createShuffledDeck() });
+          dispatch({ type: 'NEXT_HAND', deck: createShuffledDeck() });
           setPhase(TABLE_PHASE.DEALING);
         },
       },
@@ -82,11 +78,9 @@ export function usePokerGame() {
     return () => clearTimeout(timer);
   }, [phase, game]);
 
-  /** Começa o jogo, a próxima mão ou um jogo novo (se o atual acabou). */
-  const continueGame = () => {
-    enableSound(); // o clique do jogador libera o som no navegador
-    setRankingView(RANKING_VIEW.AUTO);
-    setPhase(hasCardsOnTable(game) ? TABLE_PHASE.COLLECTING : TABLE_PHASE.SHUFFLING);
+  const startNextHand = () => {
+    setHandEndView(HAND_END_VIEW.OUTCOME);
+    setPhase(TABLE_PHASE.COLLECTING);
   };
 
   return {
@@ -97,11 +91,9 @@ export function usePokerGame() {
     // Opções de jogada só existem na vez do jogador humano, com as cartas já distribuídas
     availableActions: isReady && currentPlayer?.isHuman ? getAvailableActions(game) : null,
     act: (action) => dispatch({ type: 'ACT', action }),
-    continueGame,
-    // O ranking abre sozinho no fim de cada mão
-    isRankingOpen: isReady && hasGameStarted(game) && isHandFinished(game) && rankingView !== RANKING_VIEW.CLOSED,
-    skipRankingIntro: rankingView === RANKING_VIEW.REOPENED,
-    openRanking: () => setRankingView(RANKING_VIEW.REOPENED),
-    closeRanking: () => setRankingView(RANKING_VIEW.CLOSED),
+    startNextHand,
+    // Só existe com a mão terminada
+    handEndView: isReady && isHandFinished(game) ? handEndView : null,
+    setHandEndView,
   };
 }

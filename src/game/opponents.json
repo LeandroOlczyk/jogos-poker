@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Vinicius",
+    "style": "Equilibrado: joga conforme as cartas",
+    "traits": { "looseness": 0.5, "aggression": 0.5, "bluff": 0.25, "skill": 0.65, "tilt": 0.3, "speed": 0.6 }
+  },
+  {
+    "name": "Lucas",
+    "style": "Agressivo: aposta alto e pressiona a mesa",
+    "traits": { "looseness": 0.6, "aggression": 0.85, "bluff": 0.45, "skill": 0.6, "tilt": 0.5, "speed": 0.8 }
+  },
+  {
+    "name": "Wilson",
+    "style": "Cauteloso: só entra com cartas boas",
+    "traits": { "looseness": 0.2, "aggression": 0.3, "bluff": 0.08, "skill": 0.7, "tilt": 0.15, "speed": 0.35 }
+  },
+  {
+    "name": "Beatriz",
+    "style": "Estrategista: calcula cada jogada",
+    "traits": { "looseness": 0.35, "aggression": 0.65, "bluff": 0.3, "skill": 0.95, "tilt": 0.1, "speed": 0.3 }
+  },
+  {
+    "name": "Rafael",
+    "style": "Apostador: adora correr riscos",
+    "traits": { "looseness": 0.9, "aggression": 0.8, "bluff": 0.55, "skill": 0.35, "tilt": 0.6, "speed": 0.9 }
+  },
+  {
+    "name": "Camila",
+    "style": "Blefadora: nunca se sabe o que ela tem",
+    "traits": { "looseness": 0.6, "aggression": 0.75, "bluff": 0.85, "skill": 0.65, "tilt": 0.25, "speed": 0.65 }
+  },
+  {
+    "name": "Thiago",
+    "style": "Esquentado: perde a cabeça quando perde fichas",
+    "traits": { "looseness": 0.5, "aggression": 0.6, "bluff": 0.35, "skill": 0.5, "tilt": 1, "speed": 0.85 }
+  },
+  {
+    "name": "Lourdes",
+    "style": "Paciente: espera a mão certa e não se abala",
+    "traits": { "looseness": 0.12, "aggression": 0.45, "bluff": 0.05, "skill": 0.75, "tilt": 0.05, "speed": 0.2 }
+  },
+  {
+    "name": "Gustavo",
+    "style": "Pagador: paga quase tudo para ver o final",
+    "traits": { "looseness": 0.95, "aggression": 0.12, "bluff": 0.05, "skill": 0.3, "tilt": 0.3, "speed": 0.55 }
+  },
+  {
+    "name": "Larissa",
+    "style": "Oportunista: ataca quando sente fraqueza",
+    "traits": { "looseness": 0.45, "aggression": 0.7, "bluff": 0.6, "skill": 0.8, "tilt": 0.2, "speed": 0.7 }
+  },
+  {
+    "name": "Osvaldo",
+    "style": "Veterano: frio, experiente e difícil de ler",
+    "traits": { "looseness": 0.3, "aggression": 0.55, "bluff": 0.35, "skill": 0.9, "tilt": 0.05, "speed": 0.4 }
+  },
+  {
+    "name": "Renata",
+    "style": "Impulsiva: decide rápido e arrisca",
+    "traits": { "looseness": 0.75, "aggression": 0.7, "bluff": 0.4, "skill": 0.35, "tilt": 0.7, "speed": 1 }
+  },
+  {
+    "name": "Felipe",
+    "style": "Iniciante: ainda está aprendendo o jogo",
+    "traits": { "looseness": 0.7, "aggression": 0.3, "bluff": 0.15, "skill": 0.1, "tilt": 0.45, "speed": 0.45 }
+  },
+  {
+    "name": "Marina",
+    "style": "Discreta: esconde a força das mãos boas",
+    "traits": { "looseness": 0.4, "aggression": 0.15, "bluff": 0.1, "skill": 0.8, "tilt": 0.15, "speed": 0.5 }
+  },
+  {
+    "name": "Caio",
+    "style": "Maníaco: aumenta sem parar",
+    "traits": { "looseness": 0.85, "aggression": 1, "bluff": 0.75, "skill": 0.4, "tilt": 0.55, "speed": 0.95 }
+  },
+  {
+    "name": "Patrícia",
+    "style": "Conservadora: protege as fichas a todo custo",
+    "traits": { "looseness": 0.15, "aggression": 0.2, "bluff": 0.03, "skill": 0.6, "tilt": 0.2, "speed": 0.3 }
+  },
+  {
+    "name": "Otávio",
+    "style": "Teimoso: tem dificuldade para desistir",
+    "traits": { "looseness": 0.8, "aggression": 0.4, "bluff": 0.2, "skill": 0.5, "tilt": 0.65, "speed": 0.5 }
+  },
+  {
+    "name": "Júlia",
+    "style": "Versátil: agressiva na medida certa",
+    "traits": { "looseness": 0.55, "aggression": 0.65, "bluff": 0.4, "skill": 0.85, "tilt": 0.15, "speed": 0.6 }
+  }
+]

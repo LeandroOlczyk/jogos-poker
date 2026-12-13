@@ -1,0 +1,63 @@
+/* Tema Cassino: salão elegante à meia-luz, mesa de couro avermelhado e feltro verde */
+[data-theme='casino'] {
+  /* ---------- Interface ---------- */
+  --color-bg: #0c0707;
+  --color-surface: #1b1315; /* painéis e janelas */
+  --color-surface-raised: #2c2124; /* botões e itens dentro dos painéis */
+  --color-surface-hover: #3b2d31;
+  --color-border: rgb(255 235 220 / 12%);
+  --color-text: #f5efe8;
+  --color-muted: #b9aca3;
+  --color-gold: #d4af37; /* só para o que é importante: ação principal, sua vez e vitória */
+  --color-gold-light: #f2d27c;
+  --color-button: #dfb845;
+  --color-button-hover: #edcb62;
+  --color-on-button: #231a05;
+  --color-confirm: #1f8a50;
+  --color-confirm-hover: #27a05e;
+  --color-success: #3fca80;
+  --color-danger: #f0808a;
+  --font-display: Georgia, 'Times New Roman', serif;
+
+  /* ---------- Ambiente ---------- */
+  --menu-background:
+    radial-gradient(ellipse at 50% 50%, rgb(12 7 7 / 35%) 0%, rgb(12 7 7 / 80%) 100%),
+    url('/themes/casino/room.webp') center / cover;
+  /* Com a mesa na frente, só aparecem as luzes do salão, no alto; o resto some na sombra */
+  --room-background:
+    radial-gradient(ellipse 60% 55% at 42% 55%, rgb(96 28 22 / 40%) 0%, transparent 100%),
+    linear-gradient(180deg, rgb(12 7 7 / 50%) 0%, rgb(12 7 7 / 62%) 22%, var(--color-bg) 62vh),
+    url('/themes/casino/room.webp') 50% -13vw / max(100vw, 130vh) auto no-repeat;
+  --decor-left: none;
+  --decor-right: none;
+
+  /* ---------- Mesa ---------- */
+  --table-rail: url('/themes/casino/leather.webp') center / 260px; /* borda acolchoada */
+  --table-rail-gloss: rgb(255 205 175 / 42%);
+  --table-rail-trim: 1px dashed rgb(255 220 190 / 22%); /* costura */
+  --table-ring: url('/themes/casino/wood.webp') center / 420px; /* anel de madeira */
+  --table-surface:
+    radial-gradient(ellipse 60% 75% at 50% 42%, rgb(190 255 190 / 24%) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgb(0 12 6 / 62%) 100%),
+    url('/themes/casino/felt.webp') center / 340px;
+  --table-line: rgb(235 205 120 / 42%);
+  --table-print: rgb(245 222 150 / 45%); /* o que está impresso na mesa */
+  --table-slot: rgb(255 255 255 / 22%);
+  --cup-holder-display: block;
+
+  /* ---------- Cartas ---------- */
+  --card-paper: linear-gradient(160deg, #ffffff 0%, #f3f2f0 100%);
+  --card-paper-gold: linear-gradient(160deg, #fff4cf 0%, #f2cf74 100%);
+  --card-red: #cf1f2e;
+  --card-black: #15161a;
+  --card-back: #fff url('/themes/casino/card-back.svg') center / 100% 100%;
+
+  /* ---------- Fichas, por valor ---------- */
+  --chip-500: #5c2a96;
+  --chip-100: #1d1d20;
+  --chip-25: #17803f;
+  --chip-5: #b81f2b;
+  --chip-1: #2d5fc0;
+  --chip-spot: #f3ead2; /* marcas claras na borda */
+  --chip-inlay: #f6eedb; /* centro */
+}

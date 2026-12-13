@@ -1,0 +1,23 @@
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.5em;
+}
+
+.suits {
+  color: var(--color-gold);
+  font-size: 0.55em;
+  letter-spacing: 0.4em;
+}
+
+.title {
+  background: linear-gradient(180deg, #fff3cf 0%, var(--color-gold-light) 40%, var(--color-gold) 100%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 1em;
+  letter-spacing: 0.04em;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 60%));
+}

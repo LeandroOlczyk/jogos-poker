@@ -1,6 +1,7 @@
 /**
  * Configurações do jogo.
- * Mude os valores aqui para alterar fichas, blinds ou jogadores sem mexer na lógica.
+ * Mude os valores aqui para alterar fichas e blinds sem mexer na lógica.
+ * Os adversários ficam em `opponents.json`.
  */
 export const GAME_CONFIG = Object.freeze({
   startingChips: 300, // fichas de cada jogador no início do jogo
@@ -8,13 +9,10 @@ export const GAME_CONFIG = Object.freeze({
   bigBlind: 10,
 });
 
-/** O primeiro da lista senta embaixo na mesa; os outros seguem no sentido horário. */
-export const PLAYER_SETUP = Object.freeze([
-  { name: 'Você', isHuman: true },
-  { name: 'Vinicius', isHuman: false },
-  { name: 'Lucas', isHuman: false },
-  { name: 'Wilson', isHuman: false },
-]);
+/** O que o jogador pode escolher no menu inicial. */
+export const MENU_OPTIONS = Object.freeze({
+  opponents: { min: 1, max: 6, initial: 3 },
+  startingChips: { min: 100, max: 1000, step: 50, initial: GAME_CONFIG.startingChips },
+});
 
-/** Tempo (em ms) que um bot "pensa" antes de agir. */
-export const BOT_THINK_TIME_MS = 900;
+export const HUMAN_PLAYER = Object.freeze({ name: 'Você', isHuman: true });

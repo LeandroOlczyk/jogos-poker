@@ -13,14 +13,15 @@
    * Largura da mesa: o maior tamanho que cabe na área, deixando espaço para os
    * assentos que ficam para fora da borda. Todas as outras medidas derivam dela.
    */
-  --tw: clamp(360px, min(100cqw - 210px, (100cqh - 150px) * 2), 1100px);
+  --tw: clamp(360px, min(100cqw - 210px, (100cqh - 112px) * 2), 1240px);
+  --th: calc(var(--tw) / 2);
   --rail-size: calc(var(--tw) * 0.042); /* acolchoado de couro */
   --wood-size: calc(var(--tw) * 0.03); /* borda de madeira */
-  --chip-size: clamp(18px, calc(var(--tw) * 0.026), 26px);
+  --chip-size: clamp(18px, calc(var(--tw) * 0.025), 28px);
 
   position: relative;
   width: var(--tw);
-  aspect-ratio: 2 / 1;
+  height: var(--th);
 }
 
 /* Sombra da mesa no chão */
@@ -40,48 +41,60 @@
   transform: perspective(calc(var(--tw) * var(--perspective))) rotateX(var(--tilt));
 }
 
-/* Acolchoado preto de couro, com brilho em cima e costura no meio */
+/* Borda acolchoada. A sombra de baixo, sem desfoque, é a espessura da mesa */
 .rail {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #3b3b3d 0%, #161617 35%, #0b0b0c 100%);
+  background: var(--table-rail);
   box-shadow:
-    inset 0 3px 3px rgb(255 255 255 / 22%),
-    inset 0 -6px 10px rgb(0 0 0 / 90%),
-    0 18px 30px rgb(0 0 0 / 70%);
+    inset 0 2px 3px rgb(255 255 255 / 25%),
+    inset 0 -8px 14px rgb(0 0 0 / 65%),
+    inset 0 0 0 1px rgb(0 0 0 / 45%),
+    0 calc(var(--tw) * 0.014) 0 -1px #150a06,
+    0 calc(var(--tw) * 0.034) calc(var(--tw) * 0.04) rgb(0 0 0 / 75%);
 }
 
+/* Brilho da luz no meio do acolchoado, mais forte no alto */
+.rail::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--rail-size) * 0.24);
+  border: calc(var(--rail-size) * 0.2) solid var(--table-rail-gloss);
+  border-radius: 999px;
+  filter: blur(calc(var(--rail-size) * 0.1));
+  mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 35%) 100%);
+}
+
+/* Costura ou tachas, conforme o tema */
 .rail::after {
   content: '';
   position: absolute;
-  inset: calc(var(--rail-size) * 0.48);
-  border: 1px dashed rgb(255 255 255 / 16%);
+  inset: calc(var(--rail-size) * 0.72);
+  border: var(--table-rail-trim);
   border-radius: 999px;
 }
 
-/* Borda de madeira mogno envernizada, com veios */
+/* Anel de madeira envernizada */
 .racetrack {
   position: absolute;
   inset: var(--rail-size);
   border-radius: 999px;
-  background:
-    repeating-linear-gradient(96deg, rgb(255 255 255 / 4%) 0 2px, transparent 2px 7px),
-    repeating-linear-gradient(84deg, rgb(0 0 0 / 10%) 0 1px, transparent 1px 13px),
-    linear-gradient(180deg, #8a3720 0%, #5e2010 55%, #3f140a 100%);
+  background: var(--table-ring);
   box-shadow:
-    0 0 0 2px #050505,
-    inset 0 2px 3px rgb(255 255 255 / 25%),
+    0 0 0 2px rgb(0 0 0 / 80%),
+    inset 0 2px 3px rgb(255 255 255 / 30%),
     inset 0 0 12px rgb(0 0 0 / 55%);
 }
 
 /* Porta-copos de inox, no meio da borda de madeira */
 .cupHolder {
   position: absolute;
+  display: var(--cup-holder-display);
   width: calc(var(--wood-size) * 0.7);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #2a2a2a 0 38%, #e9e9e9 44%, #9a9a9a 60%, #f4f4f4 74%, #7d7d7d 100%);
+  background: radial-gradient(circle, #141414 0 40%, #cfcac2 46%, #77726b 60%, #e4dfd6 74%, #5d5852 100%);
   box-shadow: 0 1px 2px rgb(0 0 0 / 60%);
   transform: translate(-50%, -50%);
 }
@@ -94,7 +107,7 @@
   top: calc(100% - var(--rail-size) - var(--wood-size) / 2);
 }
 
-/* Feltro verde com textura em losangos, luz da luminária no centro e a linha de apostas */
+/* Superfície onde se joga (feltro ou madeira) e a linha de apostas */
 .felt {
   position: absolute;
   inset: calc(var(--rail-size) + var(--wood-size));
@@ -104,21 +117,17 @@
   justify-content: center;
   gap: calc(var(--tw) * 0.012);
   border-radius: 999px;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgb(255 236 180 / 16%) 0%, transparent 60%),
-    repeating-linear-gradient(45deg, rgb(0 0 0 / 6%) 0 1px, transparent 1px 12px),
-    repeating-linear-gradient(-45deg, rgb(0 0 0 / 6%) 0 1px, transparent 1px 12px),
-    radial-gradient(ellipse at center, var(--color-felt) 0%, #1d6d42 55%, var(--color-felt-dark) 100%);
+  background: var(--table-surface);
   box-shadow:
-    0 0 0 2px #2b0f07,
-    inset 0 0 calc(var(--tw) * 0.04) rgb(0 0 0 / 60%);
+    0 0 0 2px rgb(0 0 0 / 75%),
+    inset 0 calc(var(--tw) * 0.006) calc(var(--tw) * 0.02) rgb(0 0 0 / 70%);
 }
 
 .felt::before {
   content: '';
   position: absolute;
   inset: 9% 5%;
-  border: 2px solid rgb(212 175 55 / 38%);
+  border: 2px solid var(--table-line);
   border-radius: 999px;
 }
 
@@ -132,9 +141,9 @@
   gap: var(--board-gap);
 }
 
-/* Caminho do baralho até a casa da carta: o baralho fica acima, entre a 1ª e a 2ª casa */
+/* Caminho do baralho até a casa da carta: o baralho fica acima da casa --deck-slot (veja tableLayout.js) */
 .boardCard {
-  --from-x: calc((0.5 - var(--slot)) * (var(--card-width) + var(--board-gap)));
+  --from-x: calc((var(--deck-slot) - var(--slot)) * (var(--card-width) + var(--board-gap)));
   --from-y: calc(-1 * (var(--card-width) * 1.4 + var(--deck-gap)));
 }
 
@@ -142,7 +151,7 @@
 .deck {
   position: absolute;
   bottom: calc(100% + var(--deck-gap));
-  left: calc(0.5 * (var(--card-width) + var(--board-gap)));
+  left: calc(var(--deck-slot) * (var(--card-width) + var(--board-gap)));
   width: var(--card-width);
   aspect-ratio: 5 / 7;
   transform: scale(0.88); /* um pouco menor, sem mudar o centro (de onde as cartas saem) */
@@ -175,8 +184,8 @@
 }
 
 .logo {
-  color: rgb(245 215 122 / 45%);
-  font-family: var(--font-serif);
+  color: var(--table-print);
+  font-family: var(--font-display);
   font-size: clamp(0.6rem, calc(var(--tw) * 0.012), 0.85rem);
   letter-spacing: 0.35em;
   text-transform: uppercase;
@@ -189,11 +198,11 @@
   place-items: center;
   width: clamp(22px, calc(var(--tw) * 0.034), 34px);
   aspect-ratio: 1;
-  border: 2px solid #c9c4b8;
+  border: 2px solid rgb(0 0 0 / 22%);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #dcd6c8);
-  color: #1b1b1b;
-  font-family: var(--font-serif);
+  background: var(--card-paper);
+  color: var(--card-black);
+  font-family: Georgia, serif;
   font-weight: 800;
   box-shadow: 0 3px 4px rgb(0 0 0 / 55%);
   transform: translate(-50%, -50%);
@@ -209,11 +218,59 @@
 }
 
 .chips,
-.seat {
+.seat,
+.notice {
   position: absolute;
   transform: translate(-50%, -50%) scale(var(--depth-scale));
 }
 
 .seat {
   z-index: 2;
+}
+
+.notice {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- Telas pequenas: a mesa ocupa toda a altura livre (lugares em compactLayout.js) ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .stage {
+    padding: 54px 0 34px; /* espaço para os assentos de cima e para o seu, que ficam fora da borda */
+  }
+
+  .scene {
+    --tw: min(100cqw - 72px, 620px);
+    --th: min(100cqh, var(--tw) * 1.55);
+    --rail-size: 11px;
+    --wood-size: 7px;
+    --chip-size: 16px;
+    --cup-holder-display: none;
+  }
+
+  .board {
+    --card-width: min(calc(var(--tw) * 0.152), calc(var(--th) * 0.17));
+    --board-gap: calc(var(--tw) * 0.012);
+    --deck-gap: 0px;
+  }
+
+  .deck {
+    transform: scale(0.66);
+  }
+
+  .logo {
+    display: none;
+  }
+
+  .dealerButton {
+    width: 21px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Celular deitado: a mesa é mais larga que alta */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .scene {
+    --tw: min(100cqw - 72px, 100cqh * 1.9);
+  }
 }

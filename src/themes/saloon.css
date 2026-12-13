@@ -1,0 +1,71 @@
+/* Tema Saloon: mesa de madeira velha sob uma luminária, no Velho Oeste */
+@font-face {
+  font-family: 'Rye';
+  src: url('/themes/saloon/rye.woff2') format('woff2');
+  font-display: swap;
+}
+
+[data-theme='saloon'] {
+  /* ---------- Interface ---------- */
+  --color-bg: #120a05;
+  --color-surface: #23160d; /* painéis e janelas */
+  --color-surface-raised: #392617; /* botões e itens dentro dos painéis */
+  --color-surface-hover: #4b3420;
+  --color-border: rgb(232 190 130 / 22%);
+  --color-text: #f6e9d0;
+  --color-muted: #c6ad8b;
+  --color-gold: #cf9a3c; /* só para o que é importante: ação principal, sua vez e vitória */
+  --color-gold-light: #f0c679;
+  --color-button: #d39b3d;
+  --color-button-hover: #e4b058;
+  --color-on-button: #261503;
+  --color-confirm: #5c7a2e;
+  --color-confirm-hover: #6d9038;
+  --color-success: #a5cf62;
+  --color-danger: #f29476;
+  --font-display: 'Rye', Georgia, serif;
+
+  /* ---------- Ambiente ---------- */
+  --menu-background:
+    radial-gradient(ellipse at 50% 50%, rgb(18 10 5 / 20%) 0%, rgb(18 10 5 / 72%) 100%),
+    url('/themes/saloon/room.webp') center / cover;
+  --room-background:
+    radial-gradient(ellipse 62% 66% at 42% 50%, rgb(20 9 2 / 35%) 0%, rgb(14 7 2 / 80%) 75%, rgb(10 5 2 / 94%) 100%),
+    url('/themes/saloon/wood.webp') center / 900px;
+  --decor-left: url('/themes/saloon/props-left.webp');
+  --decor-right: url('/themes/saloon/props-right.webp');
+
+  /* ---------- Mesa ---------- */
+  --table-rail: url('/themes/saloon/leather.webp') center / 260px; /* borda acolchoada */
+  --table-rail-gloss: rgb(255 205 150 / 24%);
+  --table-rail-trim: 5px dotted #c08a3c; /* tachas de latão */
+  --table-ring: linear-gradient(180deg, #2c170a, #170b04); /* anel de madeira */
+  --table-surface:
+    radial-gradient(ellipse 58% 80% at 50% 44%, rgb(255 176 84 / 34%) 0%, transparent 72%),
+    radial-gradient(ellipse at 50% 45%, transparent 30%, rgb(18 7 0 / 74%) 100%),
+    url('/themes/saloon/wood.webp') center / 760px;
+  --table-line: transparent;
+  --table-print: rgb(24 9 1 / 88%); /* marcado a ferro quente na madeira */
+  --table-slot: rgb(255 226 180 / 30%);
+  --cup-holder-display: none;
+
+  /* ---------- Cartas: papel amarelado pelo tempo ---------- */
+  --card-paper:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(120 72 20 / 26%) 100%),
+    linear-gradient(160deg, #f8eed6 0%, #ecdcb8 100%);
+  --card-paper-gold:
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(140 72 0 / 30%) 100%),
+    linear-gradient(160deg, #ffe6a3 0%, #e9b64e 100%);
+  --card-red: #a81f1c;
+  --card-black: #231a14;
+  --card-back: #f0e0bb url('/themes/saloon/card-back.svg') center / 100% 100%;
+
+  /* ---------- Fichas de barro, por valor ---------- */
+  --chip-500: #573a63;
+  --chip-100: #2c2723;
+  --chip-25: #47663a;
+  --chip-5: #94301f;
+  --chip-1: #3c5f78;
+  --chip-spot: #dcc499; /* marcas claras na borda */
+  --chip-inlay: #e2cda2; /* centro */
+}

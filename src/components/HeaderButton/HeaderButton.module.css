@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.button:hover {
+  background: rgb(255 255 255 / 8%);
+  color: var(--color-text);
+}
+
+.danger {
+  border-color: rgb(from var(--color-danger) r g b / 45%);
+  background: rgb(from var(--color-danger) r g b / 10%);
+  color: var(--color-danger);
+}
+
+.danger:hover {
+  background: rgb(from var(--color-danger) r g b / 22%);
+  color: var(--color-danger);
+}
+
+/* ---------- Telas pequenas: só o ícone, num quadrado fácil de tocar ---------- */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .button {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

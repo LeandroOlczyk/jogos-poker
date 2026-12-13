@@ -62,7 +62,7 @@ export function MyHand({ game, waiting }) {
           <p className={styles.description}>{getHandCategory(hand.rank).description}</p>
           <div className={styles.cards}>
             {hand.cards.map((card) => (
-              <Card key={card.id} card={card} golden={isHoleCard(human, card)} />
+              <Card key={card.id} card={card} golden={isHoleCard(human, card)} compact />
             ))}
           </div>
           <StrengthMeter hand={hand} />

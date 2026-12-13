@@ -17,9 +17,10 @@ export const TABLE_PHASE = Object.freeze({
 export const CARD_TIMING = Object.freeze({
   dealInterval: 150, // entre uma carta e a próxima na distribuição
   flight: 420, // voo de uma carta entre o baralho e o lugar dela
+  flip: 450, // carta virando para cima, depois de pousar
   boardInterval: 220, // entre as cartas do flop
   collect: 650, // cartas sendo recolhidas
-  shuffle: 1000, // embaralhar
+  shuffle: 1550, // embaralhar
 });
 
 // Primeira casa de cada etapa na mesa: flop (casas 0, 1 e 2), turn (3) e river (4)

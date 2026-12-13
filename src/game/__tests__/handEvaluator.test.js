@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareScores, evaluateHand } from '../handEvaluator';
+import { compareScores, evaluateHand, HAND_CATEGORIES } from '../handEvaluator';
 import { parseCards } from './helpers';
 
 const evaluate = (text) => evaluateHand(parseCards(text));
@@ -44,6 +44,16 @@ describe('evaluateHand', () => {
 
     expect(ids('5s Kh 5h 2c Kd 9d Kc')).toEqual(['K♥', 'K♦', 'K♣', '5♠', '5♥']);
     expect(ids('3d Ah 5h 2c 4s Kd 9c')).toEqual(['5♥', '4♠', '3♦', '2♣', 'A♥']);
+  });
+});
+
+describe('exemplos do guia de combinações', () => {
+  it.each(HAND_CATEGORIES)('$example é $name', ({ rank, example }) => {
+    const cards = parseCards(example);
+
+    expect(evaluateHand(cards).rank).toBe(rank);
+    // As cartas do exemplo já estão na ordem de leitura: primeiro as da combinação, depois as de desempate
+    expect(evaluateHand(cards).cards).toEqual(cards);
   });
 });
 

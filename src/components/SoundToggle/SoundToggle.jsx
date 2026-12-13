@@ -1,20 +1,21 @@
 import { useState } from 'react';
-import { enableSound, isSoundMuted, setSoundMuted } from '../../audio/soundEffects';
-import styles from './SoundToggle.module.css';
+import { isSoundMuted, setSoundMuted } from '../../audio/soundEffects';
+import { HeaderButton } from '../HeaderButton/HeaderButton';
 
-/** Liga e desliga os sons das cartas. */
+/** Liga e desliga os sons do jogo. */
 export function SoundToggle() {
   const [muted, setMuted] = useState(isSoundMuted);
 
   const toggle = () => {
-    enableSound();
     setSoundMuted(!muted);
     setMuted(!muted);
   };
 
   return (
-    <button type="button" className={styles.toggle} onClick={toggle} aria-pressed={!muted}>
-      {muted ? '🔇 Som desligado' : '🔊 Som ligado'}
-    </button>
+    <HeaderButton
+      icon={muted ? 'soundOff' : 'soundOn'}
+      label={muted ? 'Som desligado' : 'Som ligado'}
+      onClick={toggle}
+    />
   );
 }

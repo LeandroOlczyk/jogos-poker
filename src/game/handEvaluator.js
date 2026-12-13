@@ -12,18 +12,81 @@ export const HAND_RANK = Object.freeze({
   ROYAL_FLUSH: 9,
 });
 
-/** As 10 combinações do poker, da mais forte para a mais fraca. */
+/**
+ * As 10 combinações do poker, da mais forte para a mais fraca.
+ * `keyCards`: quantas cartas do exemplo formam a combinação (o resto só serve de desempate).
+ */
 export const HAND_CATEGORIES = Object.freeze([
-  { rank: HAND_RANK.ROYAL_FLUSH, name: 'Royal Flush', description: 'A, K, Q, J e 10 do mesmo naipe' },
-  { rank: HAND_RANK.STRAIGHT_FLUSH, name: 'Straight Flush', description: 'Cinco cartas seguidas do mesmo naipe' },
-  { rank: HAND_RANK.FOUR_OF_A_KIND, name: 'Quadra', description: 'Quatro cartas do mesmo valor' },
-  { rank: HAND_RANK.FULL_HOUSE, name: 'Full House', description: 'Uma trinca e um par' },
-  { rank: HAND_RANK.FLUSH, name: 'Flush', description: 'Cinco cartas do mesmo naipe, fora de sequência' },
-  { rank: HAND_RANK.STRAIGHT, name: 'Sequência', description: 'Cinco cartas seguidas de naipes diferentes' },
-  { rank: HAND_RANK.THREE_OF_A_KIND, name: 'Trinca', description: 'Três cartas do mesmo valor' },
-  { rank: HAND_RANK.TWO_PAIR, name: 'Dois Pares', description: 'Dois pares diferentes' },
-  { rank: HAND_RANK.ONE_PAIR, name: 'Um Par', description: 'Duas cartas do mesmo valor' },
-  { rank: HAND_RANK.HIGH_CARD, name: 'Carta Alta', description: 'Nenhuma combinação: vale a carta mais alta' },
+  {
+    rank: HAND_RANK.ROYAL_FLUSH,
+    name: 'Royal Flush',
+    description: 'A, K, Q, J e 10 do mesmo naipe',
+    example: 'A♠ K♠ Q♠ J♠ 10♠',
+    keyCards: 5,
+  },
+  {
+    rank: HAND_RANK.STRAIGHT_FLUSH,
+    name: 'Straight Flush',
+    description: 'Cinco cartas seguidas do mesmo naipe',
+    example: '9♥ 8♥ 7♥ 6♥ 5♥',
+    keyCards: 5,
+  },
+  {
+    rank: HAND_RANK.FOUR_OF_A_KIND,
+    name: 'Quadra',
+    description: 'Quatro cartas do mesmo valor',
+    example: 'Q♠ Q♥ Q♦ Q♣ 7♠',
+    keyCards: 4,
+  },
+  {
+    rank: HAND_RANK.FULL_HOUSE,
+    name: 'Full House',
+    description: 'Uma trinca e um par',
+    example: 'K♠ K♥ K♦ 8♣ 8♠',
+    keyCards: 5,
+  },
+  {
+    rank: HAND_RANK.FLUSH,
+    name: 'Flush',
+    description: 'Cinco cartas do mesmo naipe, fora de sequência',
+    example: 'A♦ J♦ 8♦ 6♦ 2♦',
+    keyCards: 5,
+  },
+  {
+    rank: HAND_RANK.STRAIGHT,
+    name: 'Sequência',
+    description: 'Cinco cartas seguidas de naipes diferentes',
+    example: '10♣ 9♦ 8♠ 7♥ 6♣',
+    keyCards: 5,
+  },
+  {
+    rank: HAND_RANK.THREE_OF_A_KIND,
+    name: 'Trinca',
+    description: 'Três cartas do mesmo valor',
+    example: '7♠ 7♥ 7♦ K♣ 3♠',
+    keyCards: 3,
+  },
+  {
+    rank: HAND_RANK.TWO_PAIR,
+    name: 'Dois Pares',
+    description: 'Dois pares diferentes',
+    example: 'J♠ J♥ 4♦ 4♣ A♠',
+    keyCards: 4,
+  },
+  {
+    rank: HAND_RANK.ONE_PAIR,
+    name: 'Um Par',
+    description: 'Duas cartas do mesmo valor',
+    example: '10♠ 10♥ K♦ 7♣ 2♠',
+    keyCards: 2,
+  },
+  {
+    rank: HAND_RANK.HIGH_CARD,
+    name: 'Carta Alta',
+    description: 'Nenhuma combinação: vale a carta mais alta',
+    example: 'A♠ Q♦ 9♣ 6♥ 3♠',
+    keyCards: 1,
+  },
 ]);
 
 const HAND_NAMES = Object.fromEntries(HAND_CATEGORIES.map(({ rank, name }) => [rank, name]));
